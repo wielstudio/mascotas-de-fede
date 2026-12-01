@@ -381,7 +381,7 @@ export function Agenda({ servicioInicial }: { servicioInicial?: string }) {
                       value={s.email}
                       onChange={(e) => set('email', e.target.value)}
                       autoComplete="email"
-                      placeholder="para mandarte el recordatorio"
+                      placeholder="tu@email.com"
                     />
                   </label>
                   <label className="block">
