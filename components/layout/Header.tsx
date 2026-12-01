@@ -28,24 +28,11 @@ export function Logo({ claro = false }: { claro?: boolean }) {
   );
 }
 
-const PROMOS_BAR = [
-  { texto: 'Control clínico + vacunación con turno online', href: '/turnos?servicio=vacunacion', cta: 'Reservar' },
-  { texto: 'Baños sanitarios y peluquería para perros y gatos', href: '/turnos?servicio=peluqueria', cta: 'Pedir turno' },
-  { texto: 'Retiro sin cargo en Vera 623, Villa Crespo', href: '/tienda', cta: 'Ver tienda' },
-];
-
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [promoIdx, setPromoIdx] = useState(0);
   const prefersReduced = useReducedMotion();
   const pathname = usePathname();
-
-  useEffect(() => {
-    if (prefersReduced) return;
-    const id = window.setInterval(() => setPromoIdx((i) => (i + 1) % PROMOS_BAR.length), 4500);
-    return () => window.clearInterval(id);
-  }, [prefersReduced]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -77,11 +64,10 @@ export function Header() {
         }`}
       >
         <div className="bg-navy px-4 py-1.5 text-center text-xs font-medium text-cream sm:text-[13px]">
-          <Link href={PROMOS_BAR[promoIdx].href} className="inline-flex items-center gap-2 hover:underline">
-            <span>{PROMOS_BAR[promoIdx].texto}</span>
-            <span className="rounded-full bg-coral px-2.5 py-0.5 text-[11px] font-bold text-cream">
-              {PROMOS_BAR[promoIdx].cta}
-            </span>
+          <Link href="/#horarios" className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 hover:underline">
+            <span>Lun a Vie 10:00 a 20:00 hs · Sáb 10:00 a 18:00 hs</span>
+            <span className="text-cream/60" aria-hidden="true">·</span>
+            <span className="font-bold text-mint">{CLINICA.direccion}, {CLINICA.barrio}</span>
           </Link>
         </div>
         <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-5 py-3.5 md:px-10">
