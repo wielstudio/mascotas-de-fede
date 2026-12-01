@@ -7,7 +7,7 @@ import { buildPedidoWhatsappUrl, useCart, type DatosPedido, type MedioPago } fro
 import { CLINICA } from '@/lib/clinica';
 import { formatARS } from '@/lib/productos';
 import { REVEAL_EASE } from '@/components/motion/Reveal';
-import { ArrowLeftIcon, BagIcon, CloseIcon, TrashIcon, WhatsAppIcon } from '@/components/Icons';
+import { ArrowLeftIcon, BagIcon, CheckIcon, CloseIcon, TrashIcon, WhatsAppIcon } from '@/components/Icons';
 import { ProductoVisual } from './ProductoVisual';
 import { QtyStepper } from './QtyStepper';
 
@@ -47,6 +47,9 @@ export function CartDrawer() {
   const [datos, setDatos] = useState<DatosPedido>(DATOS_INICIALES);
   const [error, setError] = useState('');
   const [confirmarVaciar, setConfirmarVaciar] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  /** Pedido registrado: se guarda el link de WhatsApp porque el carrito se vacía. */
+  const [registrado, setRegistrado] = useState<{ codigo: string; total: number; whatsapp: string } | null>(null);
   const cerrarRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -54,7 +57,12 @@ export function CartDrawer() {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     cerrarRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && cerrar();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setRegistrado(null);
+        cerrar();
+      }
+    };
     document.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = prev;
@@ -70,12 +78,41 @@ export function CartDrawer() {
   const set = <K extends keyof DatosPedido>(k: K, v: DatosPedido[K]) => setDatos((d) => ({ ...d, [k]: v }));
   const hayReceta = lineas.some((l) => l.producto.requiereReceta);
 
-  const enviar = (e: React.FormEvent) => {
+  const enviar = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (enviando) return;
     if (!datos.nombre.trim()) return setError('Contanos tu nombre para preparar el pedido.');
     if (datos.entrega === 'envio' && !datos.direccion.trim()) return setError('Ingresá la dirección de envío.');
     setError('');
-    window.open(buildPedidoWhatsappUrl(lineas, total, datos), '_blank', 'noopener,noreferrer');
+    setEnviando(true);
+    try {
+      const r = await fetch('/api/pedidos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: lineas.map((l) => ({ id: l.id, cantidad: l.cantidad })), datos }),
+      });
+      const d: { codigo?: string; total?: number; error?: string } = await r.json().catch(() => ({}));
+      if (!r.ok || !d.codigo) {
+        setError(d.error ?? 'No pudimos registrar el pedido. Podés mandarlo directo por WhatsApp.');
+        return;
+      }
+      setRegistrado({
+        codigo: d.codigo,
+        total: d.total ?? total,
+        whatsapp: buildPedidoWhatsappUrl(lineas, d.total ?? total, datos, d.codigo),
+      });
+      vaciar();
+      setDatos((prev) => ({ ...DATOS_INICIALES, nombre: prev.nombre, telefono: prev.telefono }));
+    } catch {
+      setError('Sin conexión. Podés mandar el pedido directo por WhatsApp.');
+    } finally {
+      setEnviando(false);
+    }
+  };
+
+  const cerrarTodo = () => {
+    setRegistrado(null);
+    cerrar();
   };
 
   return (
@@ -87,7 +124,7 @@ export function CartDrawer() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          onClick={cerrar}
+          onClick={cerrarTodo}
         >
           <motion.aside
             role="dialog"
@@ -102,7 +139,7 @@ export function CartDrawer() {
           >
             <header className="flex items-center justify-between gap-3 border-b border-navy/10 px-5 py-4">
               <div className="flex items-center gap-2">
-                {paso === 'datos' && (
+                {paso === 'datos' && !registrado && (
                   <button
                     type="button"
                     onClick={() => setPaso('carrito')}
@@ -112,7 +149,9 @@ export function CartDrawer() {
                     <ArrowLeftIcon size={16} />
                   </button>
                 )}
-                <h2 className="font-display text-2xl font-extrabold">{paso === 'carrito' ? 'Tu carrito' : 'Tus datos'}</h2>
+                <h2 className="font-display text-2xl font-extrabold">
+                  {registrado ? 'Pedido enviado' : paso === 'carrito' ? 'Tu carrito' : 'Tus datos'}
+                </h2>
                 {cantidadTotal > 0 && (
                   <span className="grid h-6 min-w-6 place-items-center rounded-full bg-coral px-1.5 text-xs font-bold text-cream">
                     {cantidadTotal}
@@ -132,7 +171,7 @@ export function CartDrawer() {
                 <button
                   ref={cerrarRef}
                   type="button"
-                  onClick={cerrar}
+                  onClick={cerrarTodo}
                   aria-label="Cerrar carrito"
                   className="grid h-10 w-10 place-items-center rounded-full border-2 border-navy/15 hover:border-navy"
                 >
@@ -142,7 +181,7 @@ export function CartDrawer() {
             </header>
 
             {/* Pasos */}
-            <ol className="flex gap-2 px-5 pt-4 text-xs font-bold" aria-label="Pasos del pedido">
+            <ol className={`flex gap-2 px-5 pt-4 text-xs font-bold ${registrado ? 'hidden' : ''}`} aria-label="Pasos del pedido">
               {['Productos', 'Datos y envío'].map((p, i) => {
                 const activo = (i === 0 && paso === 'carrito') || (i === 1 && paso === 'datos');
                 return (
@@ -157,7 +196,29 @@ export function CartDrawer() {
               })}
             </ol>
 
-            {lineas.length === 0 ? (
+            {registrado ? (
+              <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
+                <span className="grid h-20 w-20 place-items-center rounded-full bg-navy text-cream">
+                  <CheckIcon size={34} />
+                </span>
+                <p className="font-display text-3xl font-extrabold">¡Pedido recibido!</p>
+                <p className="text-muted">
+                  Tu número de pedido es <strong className="text-navy">#{registrado.codigo}</strong> por{' '}
+                  <strong className="text-navy">{formatARS(registrado.total)}</strong>. Te escribimos para confirmar stock y coordinar.
+                </p>
+                <a
+                  href={registrado.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] font-bold"
+                >
+                  <WhatsAppIcon size={20} /> Avisar por WhatsApp
+                </a>
+                <button type="button" onClick={cerrarTodo} className="btn-navy-outline min-h-[48px] w-full font-bold">
+                  Seguir mirando
+                </button>
+              </div>
+            ) : lineas.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
                 <span className="grid h-20 w-20 place-items-center rounded-full bg-mint">
                   <BagIcon size={34} />
@@ -301,9 +362,17 @@ export function CartDrawer() {
 
                 <footer className="space-y-3 border-t border-navy/10 px-5 py-4">
                   {error && (
-                    <p role="alert" className="rounded-2xl bg-peach px-4 py-2.5 text-sm font-semibold">
-                      {error}
-                    </p>
+                    <div role="alert" className="space-y-2 rounded-2xl bg-peach px-4 py-3 text-sm font-semibold">
+                      <p>{error}</p>
+                      <a
+                        href={buildPedidoWhatsappUrl(lineas, total, datos)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 underline underline-offset-4"
+                      >
+                        <WhatsAppIcon size={16} /> Enviar por WhatsApp
+                      </a>
+                    </div>
                   )}
                   <div className="flex items-baseline justify-between">
                     <span className="text-muted">Total</span>
@@ -311,11 +380,13 @@ export function CartDrawer() {
                   </div>
                   <button
                     type="submit"
-                    className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] text-base font-bold text-navy transition-transform active:scale-95"
+                    disabled={enviando}
+                    aria-busy={enviando}
+                    className="btn-coral flex min-h-[52px] w-full items-center justify-center gap-2 text-base font-bold disabled:opacity-60"
                   >
-                    <WhatsAppIcon size={20} /> Enviar pedido por WhatsApp
+                    <CheckIcon size={18} /> {enviando ? 'Enviando…' : 'Confirmar pedido'}
                   </button>
-                  <p className="text-center text-xs text-muted">Confirmamos stock y te respondemos enseguida.</p>
+                  <p className="text-center text-xs text-muted">Pagás al retirar o cuando coordinamos el envío.</p>
                 </footer>
               </form>
             )}

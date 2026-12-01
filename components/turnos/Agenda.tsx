@@ -44,7 +44,9 @@ export function Agenda({ servicioInicial }: { servicioInicial?: string }) {
   const reduced = useReducedMotion();
   const [paso, setPaso] = useState<Paso>(getServicioTurno(servicioInicial) ? 1 : 0);
   const [ahora, setAhora] = useState<ReturnType<typeof ahoraEnClinica> | null>(null);
-  const [ocupados] = useState<Ocupado[]>([]);
+  const [ocupados, setOcupados] = useState<Ocupado[]>([]);
+  const [enviando, setEnviando] = useState(false);
+  const [recarga, setRecarga] = useState(0);
   const [error, setError] = useState('');
   const [confirmado, setConfirmado] = useState<{ codigo?: string } | null>(null);
   const [s, setS] = useState<SolicitudTurno>({
@@ -100,10 +102,48 @@ export function Agenda({ servicioInicial }: { servicioInicial?: string }) {
     return true;
   };
 
-  const confirmar = () => {
-    if (!validarDatos()) return;
-    window.open(buildWhatsappUrl(mensajeWhatsapp(s)), '_blank', 'noopener,noreferrer');
-    setConfirmado({});
+  // Horarios ya tomados del día elegido (se consulta a la API).
+  useEffect(() => {
+    if (!s.fecha) return;
+    const ctrl = new AbortController();
+    setOcupados([]);
+    fetch(`/api/turnos/disponibilidad?fecha=${s.fecha}`, { signal: ctrl.signal, cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : { ocupados: [] }))
+      .then((d: { ocupados?: Ocupado[] }) => setOcupados(d.ocupados ?? []))
+      .catch(() => undefined);
+    return () => ctrl.abort();
+  }, [s.fecha, recarga]);
+
+  // Si el horario elegido quedó ocupado, se deselecciona.
+  useEffect(() => {
+    if (s.hora && servicio && !estaLibre(s.hora, servicio.duracion, ocupados)) setS((p) => ({ ...p, hora: '' }));
+  }, [ocupados, s.hora, servicio]);
+
+  const confirmar = async () => {
+    if (!validarDatos() || enviando) return;
+    setEnviando(true);
+    try {
+      const r = await fetch('/api/turnos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(s),
+      });
+      const d: { codigo?: string; error?: string; ocupado?: boolean } = await r.json().catch(() => ({}));
+      if (r.ok && d.codigo) {
+        setConfirmado({ codigo: d.codigo });
+        return;
+      }
+      if (d.ocupado) {
+        setRecarga((n) => n + 1);
+        setS((p) => ({ ...p, hora: '' }));
+        setPaso(1);
+      }
+      setError(d.error ?? 'No pudimos guardar el turno. Probá de nuevo o pedilo por WhatsApp.');
+    } catch {
+      setError('Sin conexión. Probá de nuevo o pedí el turno por WhatsApp.');
+    } finally {
+      setEnviando(false);
+    }
   };
 
   const reiniciar = () => {
@@ -129,7 +169,7 @@ export function Agenda({ servicioInicial }: { servicioInicial?: string }) {
         <p className="mx-auto mt-3 max-w-[48ch] text-muted">
           Te esperamos con {s.mascota} el <strong className="text-navy">{formatearFecha(s.fecha)}</strong> a las{' '}
           <strong className="text-navy">{s.hora} hs</strong> para {servicio?.nombre.toLowerCase()}.
-          {confirmado.codigo ? ` Tu código de turno es #${confirmado.codigo}.` : ' Recepción te confirma por WhatsApp.'}
+          {confirmado.codigo && <> Tu código de turno es <strong className="text-navy">#{confirmado.codigo}</strong>.</>}
         </p>
         <p className="mt-2 text-sm text-muted">
           {CLINICA.direccion}, {CLINICA.barrio}
@@ -141,7 +181,7 @@ export function Agenda({ servicioInicial }: { servicioInicial?: string }) {
             rel="noopener noreferrer"
             className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 font-bold"
           >
-            <WhatsAppIcon size={20} /> Abrir WhatsApp de nuevo
+            <WhatsAppIcon size={20} /> Avisar por WhatsApp
           </a>
           <button type="button" onClick={reiniciar} className="btn-navy-outline min-h-[52px] px-7 font-bold">
             Sacar otro turno
@@ -282,6 +322,12 @@ export function Agenda({ servicioInicial }: { servicioInicial?: string }) {
                       </div>
                     )}
                   </>
+                )}
+
+                {error && (
+                  <p role="alert" className="mt-6 rounded-2xl bg-peach px-4 py-3 text-sm font-semibold">
+                    {error}
+                  </p>
                 )}
 
                 <div className="mt-8 flex gap-3">
@@ -425,9 +471,25 @@ export function Agenda({ servicioInicial }: { servicioInicial?: string }) {
                   <button type="button" onClick={() => irA(2)} className="btn-navy-outline inline-flex min-h-[52px] items-center justify-center gap-1 px-5 font-bold">
                     <ArrowLeftIcon size={16} /> Datos
                   </button>
-                  <button type="button" onClick={confirmar} className="btn-coral inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 px-7 font-bold sm:flex-none">
-                    <CheckIcon size={18} /> Confirmar turno
+                  <button
+                    type="button"
+                    onClick={confirmar}
+                    disabled={enviando}
+                    aria-busy={enviando}
+                    className="btn-coral inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 px-7 font-bold disabled:opacity-60 sm:flex-none"
+                  >
+                    <CheckIcon size={18} /> {enviando ? 'Reservando…' : 'Confirmar turno'}
                   </button>
+                  {error && (
+                    <a
+                      href={buildWhatsappUrl(mensajeWhatsapp(s))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 font-bold"
+                    >
+                      <WhatsAppIcon size={18} /> Pedirlo por WhatsApp
+                    </a>
+                  )}
                 </div>
               </motion.div>
             )}

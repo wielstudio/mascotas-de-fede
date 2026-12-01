@@ -9,3 +9,6 @@ client/dist
 .env
 .env*.local
 .DS_Store
+
+# Datos guardados por la API (turnos y pedidos)
+/data
