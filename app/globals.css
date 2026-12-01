@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* Tokens de marca — Las Mascotas de Fede */
+@theme {
+  --color-cream: #fffdf5;
+  --color-navy: #14213d;
+  --color-muted: #4a5568;
+  --color-mint: #d8efe3;
+  --color-peach: #fdebd6;
+  --color-sky: #e3f0fb;
+  --color-coral: #ff5a36;
+  --color-coral-hover: #e54826;
+  --color-whatsapp: #25d366;
+
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tactile: cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-coral);
+    color: var(--color-cream);
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+@utility btn-coral {
+  background-color: var(--color-coral);
+  color: var(--color-cream);
+  border-radius: 9999px;
+  transition:
+    background-color 220ms ease,
+    transform 260ms var(--ease-tactile);
+  &:hover {
+    background-color: var(--color-coral-hover);
+  }
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+@utility btn-navy-outline {
+  background-color: transparent;
+  color: var(--color-navy);
+  border: 2px solid var(--color-navy);
+  border-radius: 9999px;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    transform 260ms var(--ease-tactile);
+  &:hover {
+    background-color: var(--color-navy);
+    color: var(--color-cream);
+  }
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  &:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* Ocultar scrollbar manteniendo el scroll táctil fluido */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

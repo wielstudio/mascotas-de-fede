@@ -1,6 +1,11 @@
 node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
 client/node_modules
 server/node_modules
 client/dist
 .env
+.env*.local
 .DS_Store

@@ -1,13 +1,25 @@
 {
-  "name": "las-mascotas-fede",
-  "version": "2.0.0",
-  "description": "Sitio web editorial de la clínica veterinaria Las Mascotas de Fede",
+  "name": "las-mascotas-de-fede",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Sitio web de la clínica veterinaria Las Mascotas de Fede (Next.js)",
   "scripts": {
-    "install:all": "npm install --prefix server && npm install --prefix client",
-    "dev": "npm run dev --prefix client",
-    "dev:server": "npm run dev --prefix server",
-    "dev:client": "npm run dev --prefix client",
-    "build": "npm run build --prefix client",
-    "start": "npm start --prefix server"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "framer-motion": "^14.14.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
   }
 }
