@@ -6,6 +6,21 @@ export function Footer() {
   return (
     <footer className="bg-navy pb-10 pt-16 text-cream md:pt-20">
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
+        <div className="mb-12 flex flex-col items-start justify-between gap-4 border-b border-cream/15 pb-10 sm:flex-row sm:items-center">
+          <Link href="/" aria-label="Las Mascotas de Fede — Inicio">
+            <Image
+              src="/scraped/logo/logo-transparent.png"
+              alt="Las Mascotas de Fede"
+              width={485}
+              height={147}
+              className="h-12 w-auto sm:h-14"
+            />
+          </Link>
+          <p className="max-w-md text-sm text-cream/75">
+            Atención veterinaria integral, peluquería, farmacia y pet shop en Villa Crespo.
+          </p>
+        </div>
+
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-peach">Visitanos</p>
@@ -84,15 +99,6 @@ export function Footer() {
 
         {/* Cierre de marca ancho completo */}
         <div className="mt-16 border-t border-cream/15 pt-12">
-          <div className="mb-6 flex justify-center">
-            <Image
-              src="/scraped/logo/logo-transparent.png"
-              alt="Las Mascotas de Fede"
-              width={485}
-              height={147}
-              className="h-14 w-auto sm:h-16"
-            />
-          </div>
           <p className="font-display w-full text-center text-[clamp(2.4rem,9vw,7.5rem)] font-extrabold leading-[0.95]">
             Las Mascotas de Fede<span className="text-coral">.</span>
           </p>
