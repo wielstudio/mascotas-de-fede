@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { buildWhatsappUrl } from '@/lib/clinica';
 import { PREGUNTAS_RAPIDAS, SALUDO, getReply, type BotLink } from '@/lib/botReplies';
 import { REVEAL_EASE } from '@/components/motion/Reveal';
-import { ChatIcon, CloseIcon, SendIcon, WhatsAppIcon } from '@/components/Icons';
+import { ChatIcon, CloseIcon, PawIcon, SendIcon, WhatsAppIcon } from '@/components/Icons';
 
 interface Mensaje {
   de: 'bot' | 'usuario';
@@ -92,8 +92,8 @@ export function FloatingActions() {
           >
             <header className="flex items-center justify-between gap-3 bg-navy px-5 py-4 text-cream">
               <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-mint text-xl" aria-hidden="true">
-                  🐾
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-mint text-navy" aria-hidden="true">
+                  <PawIcon size={22} />
                 </span>
                 <div>
                   <p className="font-display text-lg font-extrabold leading-tight">Asistente de Fede</p>

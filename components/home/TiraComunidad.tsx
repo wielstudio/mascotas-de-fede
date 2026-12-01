@@ -8,44 +8,38 @@ interface FotoComunidad {
 const TIRA_COMUNIDAD: FotoComunidad[] = [
   {
     id: 'com-1',
-    imagen:
-      'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80',
-    alt: 'Golden retriever sonriendo al sol',
+    imagen: '/scraped/instagram/posts/2024-02-05_C2-mTqnPe8Y.webp',
+    alt: 'Bulldog francés sonriendo en Las Mascotas de Fede',
     forma: 'arco'
   },
   {
     id: 'com-2',
-    imagen:
-      'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80',
-    alt: 'Gato atigrado mirando atento',
+    imagen: '/scraped/instagram/posts/2024-03-14_C4gEPXes4Pk.webp',
+    alt: 'Gato paciente en el consultorio veterinario',
     forma: 'circulo'
   },
   {
     id: 'com-3',
-    imagen:
-      'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=600&q=80',
-    alt: 'Bulldog francés curioso',
+    imagen: '/scraped/instagram/posts/2024-02-05_C2-mX7CvVyc.webp',
+    alt: 'Cachorro bulldog inglés en brazos',
     forma: 'redondeado'
   },
   {
     id: 'com-4',
-    imagen:
-      'https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?auto=format&fit=crop&w=600&q=80',
-    alt: 'Gatito siamés jugando',
+    imagen: '/scraped/instagram/reels/2024-02-05_C2-mLLPPguB.jpg',
+    alt: 'Gata descansando junto a los alimentos balanceados',
     forma: 'capsula'
   },
   {
     id: 'com-5',
-    imagen:
-      'https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=600&q=80',
-    alt: 'Perro feliz después de su control',
+    imagen: '/scraped/instagram/reels/2022-11-26_ClcF14UA-Lj.jpg',
+    alt: 'Gato esperando en la entrada del local',
     forma: 'circulo'
   },
   {
     id: 'com-6',
-    imagen:
-      'https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=600&q=80',
-    alt: 'Gato descansando tranquilo',
+    imagen: '/scraped/website/banner-local.png',
+    alt: 'Frente de la veterinaria Las Mascotas de Fede en Vera 623',
     forma: 'arco'
   }
 ];

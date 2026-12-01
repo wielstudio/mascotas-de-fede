@@ -7,10 +7,10 @@ const NOSOTROS_DATA = {
     'En Las Mascotas de Fede creemos que cuidar la salud animal no tiene por qué ser frío ni distante. Cada vez que entrás a Vera 623 te recibe un equipo que recuerda la historia de tu perro o gato, te explica todo en palabras simples y te acompaña en cada etapa.',
     'Desde los primeros controles de cachorro hasta estudios de ecografía, electrocardiogramas, cirugías, peluquería y farmacia, resolvemos todo en el barrio con calidez y criterio profesional.',
   ],
-  imagen1: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80',
-  imagen1Alt: 'Perros felices paseando con salud',
-  imagen2: 'https://images.unsplash.com/photo-1519052537078-e6302a4968d4?auto=format&fit=crop&w=900&q=80',
-  imagen2Alt: 'Gato saludable descansando cómodo',
+  imagen1: '/scraped/website/banner-local.png',
+  imagen1Alt: 'Frente de la clínica veterinaria Las Mascotas de Fede en Villa Crespo',
+  imagen2: '/scraped/instagram/posts/2024-03-14_C4gEPXes4Pk.webp',
+  imagen2Alt: 'Gato paciente en el consultorio de Las Mascotas de Fede',
   stickerTexto: 'Atención en Villa Crespo',
 };
 

@@ -119,6 +119,18 @@ export function TrashIcon({ size = 16, className }: IconProps) {
   );
 }
 
+export function PawIcon({ size = 20, className }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <ellipse cx="12" cy="16" rx="4.5" ry="4" />
+      <ellipse cx="5.5" cy="10.5" rx="2" ry="2.6" />
+      <ellipse cx="9.5" cy="6.5" rx="2" ry="2.6" />
+      <ellipse cx="14.5" cy="6.5" rx="2" ry="2.6" />
+      <ellipse cx="18.5" cy="10.5" rx="2" ry="2.6" />
+    </svg>
+  );
+}
+
 export function SendIcon({ size = 18, className }: IconProps) {
   return (
     <svg {...stroke(size, className)}>

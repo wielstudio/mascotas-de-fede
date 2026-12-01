@@ -19,7 +19,7 @@ export interface BotReply {
 }
 
 export const SALUDO =
-  '¡Hola! Soy el asistente de Las Mascotas de Fede 🐾 Puedo ayudarte con turnos, horarios, precios, la tienda o cómo llegar. ¿Qué necesitás?';
+  '¡Hola! Soy el asistente de Las Mascotas de Fede. Puedo ayudarte con turnos, horarios, precios, la tienda o cómo llegar. ¿Qué necesitás?';
 
 export const PREGUNTAS_RAPIDAS = ['Sacar un turno', '¿Están abiertos?', 'Precios de consultas', '¿Hacen envíos?', 'Es una urgencia'];
 
@@ -195,7 +195,7 @@ export function getReply(mensaje: string): BotReply {
   }
 
   if (tiene(q, 'gracias', 'genial', 'perfecto', 'buenisimo')) {
-    return { text: '¡De nada! Cualquier otra cosa, acá estoy 🐶🐱' };
+    return { text: '¡De nada! Cualquier otra cosa, acá estoy.' };
   }
 
   if (tiene(q, 'hola', 'buenas', 'buen dia', 'buenos dias', 'buenas tardes')) {

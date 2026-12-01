@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { CLINICA, NAV_LINKS, buildWhatsappUrl, telHref } from '@/lib/clinica';
 
@@ -83,6 +84,15 @@ export function Footer() {
 
         {/* Cierre de marca ancho completo */}
         <div className="mt-16 border-t border-cream/15 pt-12">
+          <div className="mb-6 flex justify-center">
+            <Image
+              src="/scraped/logo/logo-transparent.png"
+              alt="Las Mascotas de Fede"
+              width={485}
+              height={147}
+              className="h-14 w-auto sm:h-16"
+            />
+          </div>
           <p className="font-display w-full text-center text-[clamp(2.4rem,9vw,7.5rem)] font-extrabold leading-[0.95]">
             Las Mascotas de Fede<span className="text-coral">.</span>
           </p>

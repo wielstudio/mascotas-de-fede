@@ -38,9 +38,8 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Atención médica general para el control, diagnóstico y tratamiento de diversas patologías en mascotas, con el tiempo y la cercanía que cada consulta necesita.',
     theme: 'mint',
     formaImagen: 'arco',
-    imagen:
-      'https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=900&q=80',
-    imagenAlt: 'Veterinaria realizando control clínico a un perro en consultorio',
+    imagen: '/scraped/instagram/posts/2024-03-14_C4gEPXes4Pk.webp',
+    imagenAlt: 'Gato atendido en el consultorio de Las Mascotas de Fede',
     whatsappMensaje: 'Hola Las Mascotas de Fede, quiero consultar por Clínica veterinaria.'
   },
   {
@@ -52,9 +51,8 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Procedimientos quirúrgicos realizados bajo estrictos protocolos de seguridad, estudios previos y seguimiento cercano hasta su recuperación completa.',
     theme: 'peach',
     formaImagen: 'redondeado',
-    imagen:
-      'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80',
-    imagenAlt: 'Consultorio veterinario preparado con protocolos de seguridad quirúrgica',
+    imagen: '/scraped/website/banner-local.png',
+    imagenAlt: 'Clínica veterinaria Las Mascotas de Fede en Villa Crespo',
     whatsappMensaje: 'Hola Las Mascotas de Fede, quiero consultar por Cirugías.'
   },
   {
@@ -66,9 +64,8 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Estudios de diagnóstico por imágenes que permiten evaluar el estado de salud de tu perro o gato de forma rápida, precisa y sin traslados innecesarios.',
     theme: 'cream',
     formaImagen: 'capsula',
-    imagen:
-      'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=900&q=80',
-    imagenAlt: 'Perro tranquilo durante evaluación de diagnóstico por imágenes',
+    imagen: '/scraped/instagram/posts/2024-02-05_C2-mX7CvVyc.webp',
+    imagenAlt: 'Cachorro tranquilo en control veterinario',
     whatsappMensaje: 'Hola Las Mascotas de Fede, quiero sacar turno para Ecografías.'
   },
   {
@@ -80,9 +77,8 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Control y evaluación cardíaca para detectar y prevenir afecciones cardiovasculares, ideal tanto para chequeos de rutina como prequirúrgicos.',
     theme: 'navy',
     formaImagen: 'arco',
-    imagen:
-      'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80',
-    imagenAlt: 'Perros activos y saludables con control cardiológico al día',
+    imagen: '/scraped/instagram/posts/2024-02-05_C2-mTqnPe8Y.webp',
+    imagenAlt: 'Bulldog francés saludable en control veterinario',
     whatsappMensaje: 'Hola Las Mascotas de Fede, quiero consultar por Electrocardiogramas.'
   },
   {
@@ -94,9 +90,8 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Servicios de higiene y estética adaptados a las necesidades de cada mascota, trabajando con paciencia para que pase un momento tranquilo.',
     theme: 'mint',
     formaImagen: 'redondeado',
-    imagen:
-      'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=80',
-    imagenAlt: 'Perro limpio y prolijo después de su sesión de peluquería',
+    imagen: '/scraped/instagram/posts/2024-02-05_C2-mTqnPe8Y.webp',
+    imagenAlt: 'Perro limpio y prolijo en Las Mascotas de Fede',
     whatsappMensaje: 'Hola Las Mascotas de Fede, quiero pedir turno de Peluquería.'
   },
   {
@@ -108,9 +103,8 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Baños sanitarios y tratamientos de higiene con productos específicos para cuidar la piel y mantener a tu compañero limpio y saludable.',
     theme: 'peach',
     formaImagen: 'capsula',
-    imagen:
-      'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80',
-    imagenAlt: 'Perro recién higienizado y saludable',
+    imagen: '/scraped/instagram/posts/2024-02-05_C2-mX7CvVyc.webp',
+    imagenAlt: 'Cachorro limpio y cuidado en la veterinaria',
     whatsappMensaje: 'Hola Las Mascotas de Fede, quiero consultar por Baños para mascotas.'
   },
   {
@@ -122,9 +116,8 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Medicamentos, antiparasitarios y productos veterinarios con asesoramiento profesional directo para acompañar cada tratamiento sin vueltas.',
     theme: 'cream',
     formaImagen: 'arco',
-    imagen:
-      'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80',
-    imagenAlt: 'Gato saludable acompañado con cuidado veterinario y farmacia',
+    imagen: '/scraped/instagram/reels/2022-11-26_ClcF14UA-Lj.jpg',
+    imagenAlt: 'Gato esperando en la puerta de Las Mascotas de Fede',
     whatsappMensaje: 'Hola Las Mascotas de Fede, quiero consultar stock en Farmacia veterinaria.'
   },
   {
@@ -136,9 +129,8 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Amplia variedad de alimentos de calidad, dietas medicadas, juguetes, correas, camas y artículos esenciales para el bienestar diario de tu mascota.',
     theme: 'navy',
     formaImagen: 'redondeado',
-    imagen:
-      'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=80',
-    imagenAlt: 'Perro saludable disfrutando su alimento y accesorios',
+    imagen: '/scraped/instagram/reels/2024-02-05_C2-mLLPPguB.jpg',
+    imagenAlt: 'Gata junto a la góndola de alimentos balanceados en el local',
     whatsappMensaje:
       'Hola Las Mascotas de Fede, quiero consultar por Alimentos balanceados y accesorios.'
   }

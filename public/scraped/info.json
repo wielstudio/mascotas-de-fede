@@ -1,0 +1,54 @@
+{
+  "nombre": "Las Mascotas de Fede",
+  "instagram": {
+    "handle": "@lasmascotasdefede",
+    "url": "https://www.instagram.com/lasmascotasdefede/",
+    "followers": 164,
+    "following": 60,
+    "total_posts": 47,
+    "posts_visibles_sin_login": 12,
+    "bio": "En nuestra veterinaria tu mascota es nuestra prioridad, es por eso que los vecinos de Villa Crespo nos eligen hace más de 15 años 🐱🐶❤️\nPara turnos ⬇️",
+    "linktree": "https://linktr.ee/lasmascotasdeFede",
+    "highlights": [
+      { "titulo": "😎", "file": "instagram/highlights/highlight-1-cool.jpg" },
+      { "titulo": "🎁", "file": "instagram/highlights/highlight-2-regalos.jpg" },
+      { "titulo": "🚿", "file": "instagram/highlights/highlight-3-banos.jpg" },
+      { "titulo": "🐶🐱", "file": "instagram/highlights/highlight-4-mascotas.jpg" },
+      { "titulo": "🏥", "file": "instagram/highlights/highlight-5-clinica.jpg" }
+    ],
+    "posts": [
+      { "fecha": "2024-03-14", "tipo": "post", "url": "https://www.instagram.com/lasmascotasdefede/p/C4gEPXes4Pk/", "likes": 8, "comments": 0, "caption": "", "file": "instagram/posts/2024-03-14_C4gEPXes4Pk.webp" },
+      { "fecha": "2024-02-05", "tipo": "post", "url": "https://www.instagram.com/lasmascotasdefede/p/C2-mX7CvVyc/", "likes": 6, "comments": 0, "caption": "", "file": "instagram/posts/2024-02-05_C2-mX7CvVyc.webp" },
+      { "fecha": "2024-02-05", "tipo": "post", "url": "https://www.instagram.com/lasmascotasdefede/p/C2-mTqnPe8Y/", "likes": 3, "comments": 0, "caption": "", "file": "instagram/posts/2024-02-05_C2-mTqnPe8Y.webp" },
+      { "fecha": "2024-02-05", "tipo": "reel", "url": "https://www.instagram.com/lasmascotasdefede/reel/C2-mLLPPguB/", "likes": 18, "comments": 1, "caption": "", "file": "instagram/reels/2024-02-05_C2-mLLPPguB.jpg" },
+      { "fecha": "2024-02-05", "tipo": "post", "url": "https://www.instagram.com/lasmascotasdefede/p/C2-mDscOnVR/", "likes": 3, "comments": 0, "caption": "", "file": "instagram/posts/2024-02-05_C2-mDscOnVR.webp" },
+      { "fecha": "2023-10-30", "tipo": "reel", "url": "https://www.instagram.com/lasmascotasdefede/reel/CzCm6oIs6c5/", "likes": 10, "comments": 0, "caption": "En Las Mascotas de Fede estamos probando la ropita para asustar 🎃🎃🎃 Buuuuu 👻👻👻 Los esperamos 🦇 #halloween", "file": "instagram/reels/2023-10-30_CzCm6oIs6c5.jpg" },
+      { "fecha": "2023-06-14", "tipo": "post", "url": "https://www.instagram.com/lasmascotasdefede/p/CteZK8KOayb/", "likes": 6, "comments": 4, "caption": "Seguimos en su búsqueda", "file": "instagram/posts/2023-06-14_CteZK8KOayb.webp" },
+      { "fecha": "2023-06-13", "tipo": "post", "url": "https://www.instagram.com/lasmascotasdefede/p/CtbzMZauTXB/", "likes": 5, "comments": 0, "caption": "Se perdió o lo robaron de vera y malabia", "file": "instagram/posts/2023-06-13_CtbzMZauTXB.webp" },
+      { "fecha": "2023-05-12", "tipo": "reel", "url": "https://www.instagram.com/lasmascotasdefede/reel/CsJ7klkrQ6e/", "likes": 6, "comments": 0, "caption": "", "file": "instagram/reels/2023-05-12_CsJ7klkrQ6e.jpg" },
+      { "fecha": "2023-05-02", "tipo": "reel", "url": "https://www.instagram.com/lasmascotasdefede/reel/Crvv9LPOgWq/", "likes": 11, "comments": 0, "caption": "", "file": "instagram/reels/2023-05-02_Crvv9LPOgWq.jpg" },
+      { "fecha": "2023-03-02", "tipo": "reel", "url": "https://www.instagram.com/lasmascotasdefede/reel/CpTd_bAuibF/", "likes": 30, "comments": 0, "caption": "", "file": "instagram/reels/2023-03-02_CpTd_bAuibF.jpg" },
+      { "fecha": "2022-11-26", "tipo": "reel", "url": "https://www.instagram.com/lasmascotasdefede/reel/ClcF14UA-Lj/", "likes": 9, "comments": 0, "caption": "Esperando para ver a mis amigos 😸😸😸", "file": "instagram/reels/2022-11-26_ClcF14UA-Lj.jpg" }
+    ]
+  },
+  "contacto": {
+    "direccion": "Vera 623, Villa Crespo, CABA",
+    "telefonos": ["(011) 4854 5606", "(011) 4857 9151"],
+    "whatsapp_linktree": "https://wa.me/541150468378",
+    "whatsapp_web": "https://wa.me/5491148545606",
+    "email": "info@lasmascotasdefede.com",
+    "web": "https://www.lasmascotasdefede.com/",
+    "facebook": "https://www.facebook.com/profile.php?id=100064033715668"
+  },
+  "servicios_y_rubros": [
+    "Clínica veterinaria",
+    "Cirugías",
+    "Ecografías",
+    "Electrocardiogramas",
+    "Peluquería",
+    "Baños para mascotas (baños sanitarios y tratamientos de higiene)",
+    "Farmacia veterinaria (medicamentos y productos veterinarios)",
+    "Alimentos balanceados y accesorios (alimentos, juguetes, correas, camas, ropita y artículos esenciales)"
+  ],
+  "productos_y_precios": "No hay catálogo con precios ni listas de precios publicadas en Instagram, Linktree ni en la web oficial."
+}

@@ -9,8 +9,8 @@ const HERO = {
   tituloDestacado: 'nuestra familia.',
   bajada:
     'En Villa Crespo combinamos medicina veterinaria seria con un trato súper cercano para que venir al consultorio sea tranquilo para vos y para tu mascota.',
-  imagen: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1200&q=85',
-  imagenAlt: 'Perro feliz y tranquilo en Las Mascotas de Fede',
+  imagen: '/scraped/instagram/posts/2024-02-05_C2-mX7CvVyc.webp',
+  imagenAlt: 'Cachorro atendido en Las Mascotas de Fede',
   stickerTitulo: `${CLINICA.direccion} · ${CLINICA.barrio}`,
   stickerSubtitulo: 'Lun a Vie 10 a 20 hs · Sáb 10 a 18 hs',
 };
