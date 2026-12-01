@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, DM_Sans } from 'next/font/google';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
 import './globals.css';
 
 const bricolage = Bricolage_Grotesque({
@@ -42,7 +44,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-AR" className={`${bricolage.variable} ${dmSans.variable}`}>
-      <body className="min-h-screen bg-cream font-body text-navy">{children}</body>
+      <body className="flex min-h-screen flex-col bg-cream font-body text-navy">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
