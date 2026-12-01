@@ -51,8 +51,8 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Procedimientos quirúrgicos realizados bajo estrictos protocolos de seguridad y cuidado profesional.',
     theme: 'peach',
     formaImagen: 'redondeado',
-    imagen: '/scraped/website/banner-local.png',
-    imagenAlt: 'Clínica veterinaria Las Mascotas de Fede en Villa Crespo',
+    imagen: '/servicios/cirugias.jpg',
+    imagenAlt: 'Veterinario preparando instrumental quirúrgico en Las Mascotas de Fede',
     whatsappMensaje: 'Hola Las Mascotas de Fede, quiero consultar por Cirugías.'
   },
   {
@@ -64,8 +64,8 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Estudios de diagnóstico por imágenes que permiten evaluar el estado de salud de forma rápida y precisa.',
     theme: 'cream',
     formaImagen: 'capsula',
-    imagen: '/scraped/instagram/posts/2024-02-05_C2-mX7CvVyc.webp',
-    imagenAlt: 'Cachorro tranquilo en control veterinario',
+    imagen: '/servicios/ecografias.jpg',
+    imagenAlt: 'Veterinaria realizando una ecografía a un perro tranquilo',
     whatsappMensaje: 'Hola Las Mascotas de Fede, quiero sacar turno para Ecografías.'
   },
   {
@@ -77,8 +77,8 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Control y evaluación cardíaca para detectar y prevenir afecciones cardiovasculares.',
     theme: 'navy',
     formaImagen: 'arco',
-    imagen: '/scraped/instagram/posts/2024-02-05_C2-mTqnPe8Y.webp',
-    imagenAlt: 'Bulldog francés saludable en control veterinario',
+    imagen: '/servicios/electrocardiogramas.jpg',
+    imagenAlt: 'Control cardiológico y electrocardiograma veterinario en consultorio',
     whatsappMensaje: 'Hola Las Mascotas de Fede, quiero consultar por Electrocardiogramas.'
   },
   {
@@ -90,7 +90,7 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Servicios de higiene y estética adaptados a las necesidades de cada mascota.',
     theme: 'mint',
     formaImagen: 'redondeado',
-    imagen: '/scraped/instagram/posts/2024-02-05_C2-mTqnPe8Y.webp',
+    imagen: '/hero/promo-peluqueria.jpg',
     imagenAlt: 'Perro limpio y prolijo en Las Mascotas de Fede',
     whatsappMensaje: 'Hola Las Mascotas de Fede, quiero pedir turno de Peluquería.'
   },
@@ -103,8 +103,8 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Baños sanitarios y tratamientos de higiene para mantener a tu compañero limpio y saludable.',
     theme: 'peach',
     formaImagen: 'capsula',
-    imagen: '/scraped/instagram/posts/2024-02-05_C2-mX7CvVyc.webp',
-    imagenAlt: 'Cachorro limpio y cuidado en la veterinaria',
+    imagen: '/servicios/banos.jpg',
+    imagenAlt: 'Perro disfrutando un baño sanitario con productos suaves',
     whatsappMensaje: 'Hola Las Mascotas de Fede, quiero consultar por Baños para mascotas.'
   },
   {
