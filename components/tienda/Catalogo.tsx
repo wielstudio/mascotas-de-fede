@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { AnimatePresence } from 'framer-motion';
 import { CATEGORIAS, ESPECIES, PRODUCTOS, type CategoriaId, type Especie } from '@/lib/productos';
 import { ProductoCard } from './ProductoCard';
@@ -21,9 +22,16 @@ function Filtro({ activo, onClick, children }: { activo: boolean; onClick: () =>
 }
 
 export function Catalogo({ categoriaInicial }: { categoriaInicial?: CategoriaId }) {
-  const [categoria, setCategoria] = useState<CategoriaId | 'todas'>(categoriaInicial ?? 'todas');
+  const searchParams = useSearchParams();
+  const catParam = searchParams.get('categoria');
+  const catValida = CATEGORIAS.some((c) => c.id === catParam) ? (catParam as CategoriaId) : undefined;
+  const [categoria, setCategoria] = useState<CategoriaId | 'todas'>(categoriaInicial ?? catValida ?? 'todas');
   const [especie, setEspecie] = useState<Especie | 'todas'>('todas');
   const [busqueda, setBusqueda] = useState('');
+
+  useEffect(() => {
+    if (catValida) setCategoria(catValida);
+  }, [catValida]);
 
   const productos = useMemo(() => {
     const q = busqueda

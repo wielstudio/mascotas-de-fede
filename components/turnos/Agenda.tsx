@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CLINICA, buildWhatsappUrl } from '@/lib/clinica';
 import { formatARS } from '@/lib/productos';
@@ -42,7 +43,18 @@ function mensajeWhatsapp(s: SolicitudTurno, codigo?: string) {
 
 export function Agenda({ servicioInicial }: { servicioInicial?: string }) {
   const reduced = useReducedMotion();
-  const [paso, setPaso] = useState<Paso>(getServicioTurno(servicioInicial) ? 1 : 0);
+  const searchParams = useSearchParams();
+  const servParam = searchParams.get('servicio') ?? undefined;
+  const inicial = servicioInicial ?? servParam;
+  const [paso, setPaso] = useState<Paso>(getServicioTurno(inicial) ? 1 : 0);
+
+  useEffect(() => {
+    const valid = getServicioTurno(servParam);
+    if (valid) {
+      setS((p) => ({ ...p, servicioId: valid.id }));
+      setPaso(1);
+    }
+  }, [servParam]);
   const [ahora, setAhora] = useState<ReturnType<typeof ahoraEnClinica> | null>(null);
   const [ocupados, setOcupados] = useState<Ocupado[]>([]);
   const [enviando, setEnviando] = useState(false);

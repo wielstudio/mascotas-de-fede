@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { Reveal } from '@/components/motion/Reveal';
 import { Catalogo } from '@/components/tienda/Catalogo';
-import { CATEGORIAS, type CategoriaId } from '@/lib/productos';
 
 export const metadata: Metadata = {
   title: 'Tienda',
@@ -9,10 +9,7 @@ export const metadata: Metadata = {
     'Alimentos balanceados, farmacia veterinaria, accesorios e higiene para perros y gatos. Retirá en Vera 623, Villa Crespo, o pedí envío.',
 };
 
-export default async function TiendaPage({ searchParams }: { searchParams: Promise<{ categoria?: string }> }) {
-  const { categoria } = await searchParams;
-  const categoriaInicial = CATEGORIAS.some((c) => c.id === categoria) ? (categoria as CategoriaId) : undefined;
-
+export default function TiendaPage() {
   return (
     <section className="pb-20 pt-10 md:pb-28 md:pt-14">
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
@@ -29,7 +26,9 @@ export default async function TiendaPage({ searchParams }: { searchParams: Promi
         </Reveal>
 
         <div className="mt-10">
-          <Catalogo key={categoriaInicial ?? 'todas'} categoriaInicial={categoriaInicial} />
+          <Suspense fallback={null}>
+            <Catalogo />
+          </Suspense>
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { Reveal } from '@/components/motion/Reveal';
 import { Agenda } from '@/components/turnos/Agenda';
 import { CLINICA, buildWhatsappUrl, telHref } from '@/lib/clinica';
@@ -9,9 +10,7 @@ export const metadata: Metadata = {
     'Reservá online tu turno de clínica, vacunación, ecografía, electrocardiograma, peluquería o baño en Las Mascotas de Fede, Villa Crespo.',
 };
 
-export default async function TurnosPage({ searchParams }: { searchParams: Promise<{ servicio?: string }> }) {
-  const { servicio } = await searchParams;
-
+export default function TurnosPage() {
   return (
     <section className="pb-20 pt-10 md:pb-28 md:pt-14">
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
@@ -41,7 +40,9 @@ export default async function TurnosPage({ searchParams }: { searchParams: Promi
         </Reveal>
 
         <div className="mt-10">
-          <Agenda key={servicio ?? ''} servicioInicial={servicio} />
+          <Suspense fallback={null}>
+            <Agenda />
+          </Suspense>
         </div>
       </div>
     </section>
