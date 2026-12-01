@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
-/* Tokens de marca — Las Mascotas de Fede */
+/* Tokens de marca derivados del logo — Las Mascotas de Fede */
 @theme {
-  --color-cream: #fffdf5;
-  --color-navy: #14213d;
-  --color-muted: #4a5568;
-  --color-mint: #d8efe3;
-  --color-peach: #fdebd6;
-  --color-sky: #e3f0fb;
-  --color-coral: #ff5a36;
-  --color-coral-hover: #e54826;
+  --color-cream: #fbf7ee;
+  --color-navy: #3b2410;
+  --color-muted: #6b5744;
+  --color-mint: #d4ede8;
+  --color-peach: #f2e4cc;
+  --color-sky: #e3f2ef;
+  --color-coral: #338577;
+  --color-coral-hover: #276b60;
   --color-whatsapp: #25d366;
 
   --font-display: var(--font-bricolage), system-ui, sans-serif;

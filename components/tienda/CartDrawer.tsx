@@ -135,7 +135,7 @@ export function CartDrawer() {
             animate={reduced ? { opacity: 1 } : { x: 0 }}
             exit={reduced ? { opacity: 0 } : { x: '100%' }}
             transition={{ duration: 0.45, ease: REVEAL_EASE }}
-            className="absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col bg-cream shadow-[-20px_0_60px_-30px_rgba(20,33,61,0.5)]"
+            className="absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col bg-cream shadow-[-20px_0_60px_-30px_rgba(59,36,16,0.5)]"
           >
             <header className="flex items-center justify-between gap-3 border-b border-navy/10 px-5 py-4">
               <div className="flex items-center gap-2">

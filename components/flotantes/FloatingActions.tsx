@@ -88,7 +88,7 @@ export function FloatingActions() {
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.3, ease: REVEAL_EASE }}
             style={{ transformOrigin: 'bottom right' }}
-            className="fixed inset-x-3 bottom-[88px] z-50 flex max-h-[min(620px,calc(100dvh-110px))] flex-col overflow-hidden rounded-[28px] border-2 border-navy/10 bg-cream shadow-[0_24px_60px_-24px_rgba(20,33,61,0.5)] sm:inset-x-auto sm:right-6 sm:w-[380px]"
+            className="fixed inset-x-3 bottom-[88px] z-50 flex max-h-[min(620px,calc(100dvh-110px))] flex-col overflow-hidden rounded-[28px] border-2 border-navy/10 bg-cream shadow-[0_24px_60px_-24px_rgba(59,36,16,0.5)] sm:inset-x-auto sm:right-6 sm:w-[380px]"
           >
             <header className="flex items-center justify-between gap-3 bg-navy px-5 py-4 text-cream">
               <div className="flex items-center gap-3">
@@ -222,7 +222,7 @@ export function FloatingActions() {
             onClick={() => setChatAbierto((a) => !a)}
             aria-expanded={chatAbierto}
             aria-label={chatAbierto ? 'Cerrar chat' : 'Abrir chat con el asistente'}
-            className="relative grid h-14 w-14 place-items-center rounded-full bg-navy text-cream shadow-[0_12px_30px_-12px_rgba(20,33,61,0.8)] transition-transform duration-300 ease-[var(--ease-tactile)] hover:-translate-y-0.5"
+            className="relative grid h-14 w-14 place-items-center rounded-full bg-navy text-cream shadow-[0_12px_30px_-12px_rgba(59,36,16,0.8)] transition-transform duration-300 ease-[var(--ease-tactile)] hover:-translate-y-0.5"
           >
             {chatAbierto ? <CloseIcon size={20} /> : <ChatIcon size={24} />}
             {!chatAbierto && mensajes.length === 1 && (

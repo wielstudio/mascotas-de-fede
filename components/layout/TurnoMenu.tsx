@@ -155,7 +155,7 @@ export function TurnoMenu() {
           open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'
         }`}
       >
-        <div className="rounded-[24px] border border-navy/10 bg-cream p-2 shadow-[0_18px_40px_-18px_rgba(20,33,61,0.35)]">
+        <div className="rounded-[24px] border border-navy/10 bg-cream p-2 shadow-[0_18px_40px_-18px_rgba(59,36,16,0.35)]">
           <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-muted">
             Sacá tu turno por
           </p>
