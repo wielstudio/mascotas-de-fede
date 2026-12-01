@@ -29,14 +29,14 @@ const TIRA_COMUNIDAD: FotoComunidad[] = [
   },
   {
     id: 'com-4',
-    imagen: '/scraped/instagram/reels/2024-02-05_C2-mLLPPguB.jpg',
-    alt: 'Gata descansando junto a los alimentos balanceados',
+    imagen: '/servicios/alimentos-accesorios.jpg',
+    alt: 'Cachorro y gato junto a alimentos y juguetes en el pet shop',
     forma: 'capsula'
   },
   {
     id: 'com-5',
-    imagen: '/scraped/instagram/reels/2022-11-26_ClcF14UA-Lj.jpg',
-    alt: 'Gato esperando en la entrada del local',
+    imagen: '/hero/promo-peluqueria.jpg',
+    alt: 'Perro recién bañado y peinado en Las Mascotas de Fede',
     forma: 'circulo'
   },
   {

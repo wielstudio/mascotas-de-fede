@@ -288,7 +288,7 @@ export function Servicios() {
                   duration: prefersReduced ? 0.2 : 0.52,
                   ease: REVEAL_EASE
                 }}
-                className={`group flex w-[86vw] shrink-0 snap-start flex-col justify-between rounded-[34px] p-5 sm:w-[390px] sm:p-6 lg:w-[420px] ${styles.card}`}
+                className={`group flex w-[88vw] shrink-0 snap-start flex-col justify-between rounded-[34px] p-4 sm:w-[400px] sm:p-5 lg:w-[430px] ${styles.card}`}
               >
                 <div>
                   <div className="mb-5 flex items-center justify-between gap-3">
@@ -304,9 +304,9 @@ export function Servicios() {
                     </span>
                   </div>
 
-                  {/* Contenedor de imagen con aspect-ratio fijo y recorte orgánico quieto */}
+                  {/* Contenedor de imagen amplio con aspect-ratio cuadrado */}
                   <div
-                    className={`relative mb-6 aspect-square w-full overflow-hidden bg-navy/5 ${shapeClass}`}
+                    className={`relative mb-5 aspect-square w-full overflow-hidden rounded-[24px] bg-navy/5 ${shapeClass}`}
                   >
                     <motion.img
                       src={assetPath(servicio.imagen)}
