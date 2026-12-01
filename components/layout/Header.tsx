@@ -9,6 +9,7 @@ import { REVEAL_EASE } from '@/components/motion/Reveal';
 import { CloseIcon } from '@/components/Icons';
 import { EstadoPill } from './EstadoPill';
 import { TurnoMenu, TurnoOpciones } from './TurnoMenu';
+import { CartButton } from '@/components/tienda/CartButton';
 
 export function Logo({ claro = false }: { claro?: boolean }) {
   return (
@@ -83,6 +84,7 @@ export function Header() {
             <div className="hidden lg:block">
               <TurnoMenu />
             </div>
+            <CartButton />
             <button
               type="button"
               onClick={() => setMenuOpen(true)}

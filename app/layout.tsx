@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, DM_Sans } from 'next/font/google';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { CartProvider } from '@/lib/cart';
+import { CartDrawer } from '@/components/tienda/CartDrawer';
 import './globals.css';
 
 const bricolage = Bricolage_Grotesque({
@@ -45,9 +47,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es-AR" className={`${bricolage.variable} ${dmSans.variable}`}>
       <body className="flex min-h-screen flex-col bg-cream font-body text-navy">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <CartProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );
