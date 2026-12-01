@@ -16,7 +16,7 @@ export function TiendaTeaser() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <h2 className="font-display text-[clamp(2.25rem,4.8vw,3.9rem)] font-extrabold">
-                La tienda de <span className="text-coral">la clínica</span>
+                Nuestros <span className="text-coral">productos</span>
               </h2>
               <p className="mt-3 max-w-[54ch] text-base text-muted md:text-lg">
                 Alimentos, farmacia, accesorios e higiene. Armá tu carrito y retiralo en Vera 623 o pedí envío.

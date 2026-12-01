@@ -33,6 +33,7 @@ jobs:
       - name: Build static export for GitHub Pages
         env:
           GITHUB_PAGES: "true"
+          NEXT_PUBLIC_BASE_PATH: "/mascotas-de-fede"
         run: |
           rm -rf app/api
           npm run build

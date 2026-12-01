@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CLINICA, NAV_LINKS } from '@/lib/clinica';
+import { assetPath } from '@/lib/assets';
 import { REVEAL_EASE } from '@/components/motion/Reveal';
 import { CloseIcon } from '@/components/Icons';
 import { EstadoPill } from './EstadoPill';
@@ -16,7 +17,7 @@ export function Logo({ claro = false }: { claro?: boolean }) {
   return (
     <span className={`inline-flex items-center ${claro ? 'rounded-xl bg-cream/95 px-2.5 py-1' : ''}`}>
       <Image
-        src="/scraped/logo/logo-transparent.png"
+        src={assetPath('/scraped/logo/logo-transparent.png')}
         alt="Las Mascotas de Fede"
         width={485}
         height={147}

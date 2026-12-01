@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { CLINICA, NAV_LINKS, buildWhatsappUrl, telHref } from '@/lib/clinica';
+import { assetPath } from '@/lib/assets';
 import { FacebookIcon, InstagramIcon } from '@/components/Icons';
 
 export function Footer() {
@@ -10,7 +11,7 @@ export function Footer() {
         <div className="mb-12 flex flex-col items-start justify-between gap-4 border-b border-cream/15 pb-10 sm:flex-row sm:items-center">
           <Link href="/" aria-label="Las Mascotas de Fede — Inicio">
             <Image
-              src="/scraped/logo/logo-transparent.png"
+              src={assetPath('/scraped/logo/logo-transparent.png')}
               alt="Las Mascotas de Fede"
               width={485}
               height={147}
@@ -89,6 +90,11 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/admin" className="hover:text-mint">
+                  Panel admin
+                </Link>
+              </li>
               <li>
                 <a
                   href={CLINICA.instagramUrl}

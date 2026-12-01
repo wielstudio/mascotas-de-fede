@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { assetPath } from '@/lib/assets';
 
 interface FotoComunidad {
   id: string;
@@ -86,7 +87,7 @@ export function TiraComunidad() {
             )}`}
           >
             <Image
-              src={item.imagen}
+              src={assetPath(item.imagen)}
               alt={idx < TIRA_COMUNIDAD.length ? item.alt : ''}
               fill
               sizes="250px"

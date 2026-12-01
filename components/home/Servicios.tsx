@@ -13,6 +13,7 @@ import {
   getServicioWhatsappUrl
 } from '@/lib/servicios';
 import { REVEAL_EASE } from '@/components/motion/Reveal';
+import { assetPath } from '@/lib/assets';
 
 function getThemeStyles(theme: SlideTheme): {
   card: string;
@@ -94,7 +95,7 @@ export function Servicios() {
     SERVICIOS_REALES.forEach((servicio) => {
       const img = new window.Image();
       img.decoding = 'async';
-      img.src = servicio.imagen;
+      img.src = assetPath(servicio.imagen);
     });
   }, []);
 
@@ -190,8 +191,9 @@ export function Servicios() {
                 transition={{ duration: 0.6, delay: 0.08, ease: REVEAL_EASE }}
                 className="max-w-[54ch] text-base text-muted md:text-lg"
               >
-                Desde clínica médica, ecografías y cirugías hasta peluquería,
-                farmacia y alimentos balanceados en Villa Crespo.
+                Ponemos a tu disposición una amplia variedad de servicios veterinarios
+                y productos especializados para acompañar el bienestar de tu mascota
+                en cada etapa de su vida.
               </motion.p>
             </motion.div>
           </div>
@@ -307,7 +309,7 @@ export function Servicios() {
                     className={`relative mb-6 aspect-[4/3] w-full overflow-hidden bg-navy/5 ${shapeClass}`}
                   >
                     <motion.img
-                      src={servicio.imagen}
+                      src={assetPath(servicio.imagen)}
                       alt={servicio.imagenAlt}
                       decoding="async"
                       draggable={false}

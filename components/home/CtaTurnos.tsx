@@ -17,7 +17,7 @@ export function CtaTurnos() {
                 Tu mascota merece <span className="text-coral">la mejor atención.</span>
               </h2>
               <p className="mt-4 max-w-[48ch] leading-relaxed text-muted">
-                Ya sea para una consulta médica, un control de rutina, un turno de peluquería o información sobre nuestros productos, reservá tu horario online o escribinos por WhatsApp.
+                Ya sea para una consulta médica, un control de rutina, un turno de peluquería o información sobre nuestros productos, estamos listos para ayudarte. Comunicate con nosotros y recibí una atención personalizada para el bienestar de tu compañero de cuatro patas.
               </p>
               <Link href="/turnos" className="btn-coral mt-7 inline-flex min-h-[52px] items-center px-7 font-bold">
                 Reservar turno

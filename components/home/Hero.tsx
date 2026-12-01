@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Reveal } from '@/components/motion/Reveal';
 import { CLINICA, buildWhatsappUrl } from '@/lib/clinica';
+import { assetPath } from '@/lib/assets';
 import { WhatsAppIcon } from '@/components/Icons';
 
 const HERO = {
@@ -63,7 +64,7 @@ export function Hero() {
             <div className="relative mx-auto max-w-[460px] pb-6 lg:max-w-none">
               <div className="group relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[32px] bg-mint">
                 <Image
-                  src={HERO.imagen}
+                  src={assetPath(HERO.imagen)}
                   alt={HERO.imagenAlt}
                   fill
                   priority

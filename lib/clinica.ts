@@ -56,3 +56,43 @@ export const NAV_LINKS = [
   { label: 'Reseñas', href: '/#resenas' },
   { label: 'Ubicación', href: '/#ubicacion' },
 ];
+
+export interface FaqItem {
+  pregunta: string;
+  respuesta: string;
+}
+
+export const FAQS: FaqItem[] = [
+  {
+    pregunta: '¿Atienden urgencias sin turno?',
+    respuesta: `Sí, dentro del horario de atención priorizamos las urgencias. Si podés, avisanos por WhatsApp (${CLINICA.whatsappDisplay}) mientras venís para que te estemos esperando.`,
+  },
+  {
+    pregunta: '¿Cómo saco un turno?',
+    respuesta:
+      'Desde la sección Turnos elegís servicio, día y horario en un minuto. También podés pedirlo por WhatsApp o llamando a la clínica.',
+  },
+  {
+    pregunta: '¿Qué pasa si no puedo ir al turno?',
+    respuesta:
+      'Escribinos por WhatsApp con un par de horas de anticipación y lo reprogramamos sin problema. Así liberamos el horario para otra mascota.',
+  },
+  {
+    pregunta: '¿Cómo funciona la tienda online?',
+    respuesta:
+      'Armás tu carrito, elegís retirar en la clínica o envío a domicilio y confirmás el pedido. Te escribimos para confirmar stock y coordinar el pago.',
+  },
+  {
+    pregunta: '¿Qué medios de pago aceptan?',
+    respuesta: 'Efectivo, transferencia y Mercado Pago, tanto en consultas como en la tienda.',
+  },
+  {
+    pregunta: '¿Venden medicamentos con receta?',
+    respuesta:
+      'Sí. Los medicamentos que requieren receta te los preparamos y los entregamos al presentarla (o si la emitió uno de nuestros veterinarios).',
+  },
+  {
+    pregunta: '¿Atienden otras especies además de perros y gatos?',
+    respuesta: 'Nuestra especialidad son perros y gatos. Si tenés otra mascota, consultanos por WhatsApp y te orientamos.',
+  },
+];

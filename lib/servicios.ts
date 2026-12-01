@@ -35,7 +35,7 @@ export const SERVICIOS_REALES: ServicioReal[] = [
     nombre: 'Clínica veterinaria',
     categoria: 'Salud y Diagnóstico',
     descripcion:
-      'Atención médica general para el control, diagnóstico y tratamiento de diversas patologías en mascotas, con el tiempo y la cercanía que cada consulta necesita.',
+      'Atención médica general para el control, diagnóstico y tratamiento de diversas patologías en mascotas.',
     theme: 'mint',
     formaImagen: 'arco',
     imagen: '/scraped/instagram/posts/2024-03-14_C4gEPXes4Pk.webp',
@@ -48,7 +48,7 @@ export const SERVICIOS_REALES: ServicioReal[] = [
     nombre: 'Cirugías',
     categoria: 'Salud y Diagnóstico',
     descripcion:
-      'Procedimientos quirúrgicos realizados bajo estrictos protocolos de seguridad, estudios previos y seguimiento cercano hasta su recuperación completa.',
+      'Procedimientos quirúrgicos realizados bajo estrictos protocolos de seguridad y cuidado profesional.',
     theme: 'peach',
     formaImagen: 'redondeado',
     imagen: '/scraped/website/banner-local.png',
@@ -61,7 +61,7 @@ export const SERVICIOS_REALES: ServicioReal[] = [
     nombre: 'Ecografías',
     categoria: 'Salud y Diagnóstico',
     descripcion:
-      'Estudios de diagnóstico por imágenes que permiten evaluar el estado de salud de tu perro o gato de forma rápida, precisa y sin traslados innecesarios.',
+      'Estudios de diagnóstico por imágenes que permiten evaluar el estado de salud de forma rápida y precisa.',
     theme: 'cream',
     formaImagen: 'capsula',
     imagen: '/scraped/instagram/posts/2024-02-05_C2-mX7CvVyc.webp',
@@ -74,7 +74,7 @@ export const SERVICIOS_REALES: ServicioReal[] = [
     nombre: 'Electrocardiogramas',
     categoria: 'Salud y Diagnóstico',
     descripcion:
-      'Control y evaluación cardíaca para detectar y prevenir afecciones cardiovasculares, ideal tanto para chequeos de rutina como prequirúrgicos.',
+      'Control y evaluación cardíaca para detectar y prevenir afecciones cardiovasculares.',
     theme: 'navy',
     formaImagen: 'arco',
     imagen: '/scraped/instagram/posts/2024-02-05_C2-mTqnPe8Y.webp',
@@ -87,7 +87,7 @@ export const SERVICIOS_REALES: ServicioReal[] = [
     nombre: 'Peluquería',
     categoria: 'Estética e Higiene',
     descripcion:
-      'Servicios de higiene y estética adaptados a las necesidades de cada mascota, trabajando con paciencia para que pase un momento tranquilo.',
+      'Servicios de higiene y estética adaptados a las necesidades de cada mascota.',
     theme: 'mint',
     formaImagen: 'redondeado',
     imagen: '/scraped/instagram/posts/2024-02-05_C2-mTqnPe8Y.webp',
@@ -100,7 +100,7 @@ export const SERVICIOS_REALES: ServicioReal[] = [
     nombre: 'Baños para mascotas',
     categoria: 'Estética e Higiene',
     descripcion:
-      'Baños sanitarios y tratamientos de higiene con productos específicos para cuidar la piel y mantener a tu compañero limpio y saludable.',
+      'Baños sanitarios y tratamientos de higiene para mantener a tu compañero limpio y saludable.',
     theme: 'peach',
     formaImagen: 'capsula',
     imagen: '/scraped/instagram/posts/2024-02-05_C2-mX7CvVyc.webp',
@@ -113,7 +113,7 @@ export const SERVICIOS_REALES: ServicioReal[] = [
     nombre: 'Farmacia veterinaria',
     categoria: 'Farmacia y Pet Shop',
     descripcion:
-      'Medicamentos, antiparasitarios y productos veterinarios con asesoramiento profesional directo para acompañar cada tratamiento sin vueltas.',
+      'Disponemos de medicamentos y productos veterinarios para acompañar cada tratamiento.',
     theme: 'cream',
     formaImagen: 'arco',
     imagen: '/scraped/instagram/reels/2022-11-26_ClcF14UA-Lj.jpg',
@@ -126,7 +126,7 @@ export const SERVICIOS_REALES: ServicioReal[] = [
     nombre: 'Alimentos balanceados y accesorios',
     categoria: 'Farmacia y Pet Shop',
     descripcion:
-      'Amplia variedad de alimentos de calidad, dietas medicadas, juguetes, correas, camas y artículos esenciales para el bienestar diario de tu mascota.',
+      'Amplia variedad de alimentos de calidad, juguetes, correas, camas y artículos esenciales para el bienestar de tu mascota.',
     theme: 'navy',
     formaImagen: 'redondeado',
     imagen: '/scraped/instagram/reels/2024-02-05_C2-mLLPPguB.jpg',

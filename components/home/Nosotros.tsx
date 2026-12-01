@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import { Reveal } from '@/components/motion/Reveal';
+import { assetPath } from '@/lib/assets';
 
 const NOSOTROS_DATA = {
-  titulo: 'Tu mascota es nuestra prioridad en Villa Crespo.',
+  titulo: 'Quiénes somos',
   parrafos: [
-    'En Las Mascotas de Fede brindamos atención veterinaria integral en Villa Crespo, Ciudad de Buenos Aires. Nuestro compromiso es cuidar la salud y el bienestar de cada mascota con profesionalismo, dedicación y un trato cercano tanto para los animales como para sus familias.',
-    'Contamos con un equipo capacitado y equipamiento adecuado para ofrecer diagnósticos precisos, tratamientos efectivos y servicios preventivos que contribuyen a una mejor calidad de vida para perros y gatos.',
+    'En LAS MASCOTAS DE FEDE llevamos más de 10 años brindando atención veterinaria integral en Villa Crespo, Ciudad de Buenos Aires. Nuestro compromiso es cuidar la salud y el bienestar de cada mascota con profesionalismo, dedicación y un trato cercano tanto para los animales como para sus familias.',
+    'Contamos con un equipo capacitado y equipamiento adecuado para ofrecer diagnósticos precisos, tratamientos efectivos y servicios preventivos que contribuyen a una mejor calidad de vida para perros y gatos. Trabajamos cada día para convertirnos en un centro de confianza donde el cuidado, la experiencia y el amor por los animales son nuestra prioridad.',
   ],
   imagen1: '/scraped/website/banner-local.png',
   imagen1Alt: 'Frente de la clínica veterinaria Las Mascotas de Fede en Villa Crespo',
@@ -56,7 +57,7 @@ export function Nosotros() {
             <div className="relative grid grid-cols-12 items-end gap-4 sm:gap-6">
               <div className="group relative col-span-7 aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[32px] bg-mint">
                 <Image
-                  src={NOSOTROS_DATA.imagen1}
+                  src={assetPath(NOSOTROS_DATA.imagen1)}
                   alt={NOSOTROS_DATA.imagen1Alt}
                   fill
                   sizes="(min-width: 1024px) 30vw, 55vw"
@@ -72,7 +73,7 @@ export function Nosotros() {
                 </div>
                 <div className="group relative aspect-square overflow-hidden rounded-[32px] bg-peach">
                   <Image
-                    src={NOSOTROS_DATA.imagen2}
+                    src={assetPath(NOSOTROS_DATA.imagen2)}
                     alt={NOSOTROS_DATA.imagen2Alt}
                     fill
                     sizes="(min-width: 1024px) 22vw, 40vw"
