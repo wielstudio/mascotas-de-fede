@@ -28,11 +28,12 @@ export const CLINICA = {
   googleMapsEmbedUrl:
     'https://www.google.com/maps?q=Vera+623,+Villa+Crespo,+CABA,+Argentina&output=embed',
   telefonosFijos: ['(011) 4854-5606', '(011) 4857-9151'],
-  whatsappNumero: '5491150468378',
-  whatsappDisplay: '+54 9 11 5046-8378',
+  whatsappNumero: '541150468378',
+  whatsappDisplay: '+54 11 5046-8378',
   email: 'info@lasmascotasdefede.com',
   instagramHandle: '@lasmascotasdefede',
   instagramUrl: 'https://www.instagram.com/lasmascotasdefede/',
+  facebookUrl: 'https://www.facebook.com/Las-mascotas-de-Fede-121258861269367/',
   horariosResumen: [
     { dias: 'Lunes a Viernes', horario: '10:00 a 20:00 hs' },
     { dias: 'Sábados', horario: '10:00 a 18:00 hs' },
@@ -41,7 +42,7 @@ export const CLINICA = {
 };
 
 export function buildWhatsappUrl(mensaje: string): string {
-  return `https://wa.me/${CLINICA.whatsappNumero}?text=${encodeURIComponent(mensaje)}`;
+  return `https://api.whatsapp.com/send/?phone=${CLINICA.whatsappNumero}&text=${encodeURIComponent(mensaje)}&type=phone_number&app_absent=0`;
 }
 
 export function telHref(telefono: string): string {

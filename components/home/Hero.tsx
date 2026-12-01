@@ -5,10 +5,10 @@ import { CLINICA, buildWhatsappUrl } from '@/lib/clinica';
 import { WhatsAppIcon } from '@/components/Icons';
 
 const HERO = {
-  tituloParte1: 'Cuidamos a tu mejor amigo como parte de',
-  tituloDestacado: 'nuestra familia.',
+  tituloParte1: 'Cuidado veterinario integral para el bienestar de',
+  tituloDestacado: 'tu mascota.',
   bajada:
-    'En Villa Crespo combinamos medicina veterinaria seria con un trato súper cercano para que venir al consultorio sea tranquilo para vos y para tu mascota.',
+    'En Las Mascotas de Fede llevamos más de 15 años brindando atención veterinaria integral en Villa Crespo, con profesionalismo, dedicación y un trato cercano.',
   imagen: '/scraped/instagram/posts/2024-02-05_C2-mX7CvVyc.webp',
   imagenAlt: 'Cachorro atendido en Las Mascotas de Fede',
   stickerTitulo: `${CLINICA.direccion} · ${CLINICA.barrio}`,

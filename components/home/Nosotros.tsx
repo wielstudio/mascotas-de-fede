@@ -2,10 +2,10 @@ import Image from 'next/image';
 import { Reveal } from '@/components/motion/Reveal';
 
 const NOSOTROS_DATA = {
-  titulo: 'La veterinaria de Villa Crespo donde conocen a tu mascota por su nombre.',
+  titulo: 'Tu mascota es nuestra prioridad en Villa Crespo.',
   parrafos: [
-    'En Las Mascotas de Fede creemos que cuidar la salud animal no tiene por qué ser frío ni distante. Cada vez que entrás a Vera 623 te recibe un equipo que recuerda la historia de tu perro o gato, te explica todo en palabras simples y te acompaña en cada etapa.',
-    'Desde los primeros controles de cachorro hasta estudios de ecografía, electrocardiogramas, cirugías, peluquería y farmacia, resolvemos todo en el barrio con calidez y criterio profesional.',
+    'En Las Mascotas de Fede brindamos atención veterinaria integral en Villa Crespo, Ciudad de Buenos Aires. Nuestro compromiso es cuidar la salud y el bienestar de cada mascota con profesionalismo, dedicación y un trato cercano tanto para los animales como para sus familias.',
+    'Contamos con un equipo capacitado y equipamiento adecuado para ofrecer diagnósticos precisos, tratamientos efectivos y servicios preventivos que contribuyen a una mejor calidad de vida para perros y gatos.',
   ],
   imagen1: '/scraped/website/banner-local.png',
   imagen1Alt: 'Frente de la clínica veterinaria Las Mascotas de Fede en Villa Crespo',

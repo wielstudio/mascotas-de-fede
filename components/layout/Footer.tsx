@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { CLINICA, NAV_LINKS, buildWhatsappUrl, telHref } from '@/lib/clinica';
+import { FacebookIcon, InstagramIcon } from '@/components/Icons';
 
 export function Footer() {
   return (
@@ -89,8 +90,25 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <a href={CLINICA.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-peach">
+                <a
+                  href={CLINICA.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-peach"
+                >
+                  <InstagramIcon size={16} />
                   Instagram {CLINICA.instagramHandle}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CLINICA.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-mint"
+                >
+                  <FacebookIcon size={16} />
+                  Facebook
                 </a>
               </li>
             </ul>

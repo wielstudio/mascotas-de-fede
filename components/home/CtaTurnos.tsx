@@ -14,10 +14,10 @@ export function CtaTurnos() {
                 Turnos online
               </span>
               <h2 className="font-display mt-5 text-[clamp(2.2rem,4.2vw,3.4rem)] font-extrabold">
-                Elegí día y horario <span className="text-coral">sin esperar.</span>
+                Tu mascota merece <span className="text-coral">la mejor atención.</span>
               </h2>
               <p className="mt-4 max-w-[48ch] leading-relaxed text-muted">
-                Ves los horarios libres en tiempo real y reservás en un minuto. Recepción te confirma por WhatsApp.
+                Ya sea para una consulta médica, un control de rutina, un turno de peluquería o información sobre nuestros productos, reservá tu horario online o escribinos por WhatsApp.
               </p>
               <Link href="/turnos" className="btn-coral mt-7 inline-flex min-h-[52px] items-center px-7 font-bold">
                 Reservar turno
