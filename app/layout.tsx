@@ -25,13 +25,13 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.lasmascotasdefede.com'),
   title: {
-    default: 'Las Mascotas de Fede — Veterinaria en Villa Crespo',
+    default: 'Las Mascotas de Fede - Veterinaria en Villa Crespo',
     template: '%s · Las Mascotas de Fede',
   },
   description:
     'Veterinaria en Villa Crespo, CABA (Vera 623). Clínica médica, ecografías, electrocardiogramas, cirugías, peluquería y farmacia veterinaria.',
   openGraph: {
-    title: 'Las Mascotas de Fede — Veterinaria en Villa Crespo',
+    title: 'Las Mascotas de Fede - Veterinaria en Villa Crespo',
     description:
       'Cuidado veterinario moderno, cálido y de confianza en Vera 623, Villa Crespo. Reservá tu turno online o por WhatsApp.',
     type: 'website',

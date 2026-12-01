@@ -1,24 +1,66 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { Reveal } from '@/components/motion/Reveal';
 import { CLINICA, buildWhatsappUrl } from '@/lib/clinica';
 import { assetPath } from '@/lib/assets';
-import { WhatsAppIcon } from '@/components/Icons';
+import { ArrowLeftIcon, ArrowRightIcon, WhatsAppIcon } from '@/components/Icons';
 
 const HERO = {
   tituloParte1: 'Cuidado veterinario integral para el bienestar de',
   tituloDestacado: 'tu mascota.',
   bajada:
     'En Las Mascotas de Fede llevamos más de 15 años brindando atención veterinaria integral en Villa Crespo, con profesionalismo, dedicación y un trato cercano.',
-  imagen: '/scraped/instagram/posts/2024-02-05_C2-mX7CvVyc.webp',
-  imagenAlt: 'Cachorro atendido en Las Mascotas de Fede',
   stickerTitulo: `${CLINICA.direccion} · ${CLINICA.barrio}`,
   stickerSubtitulo: 'Lun a Vie 10 a 20 hs · Sáb 10 a 18 hs',
 };
 
+const SLIDES = [
+  {
+    src: '/hero/promo-clinica.jpg',
+    alt: 'Veterinaria atendiendo a un golden retriever y un gato en consultorio luminoso',
+    badge: 'Promoción Clínica',
+    titulo: 'Control clínico + vacunación',
+    detalle: 'Chequeo completo y libreta al día en un solo turno.',
+    href: '/turnos?servicio=vacunacion',
+  },
+  {
+    src: '/hero/promo-peluqueria.jpg',
+    alt: 'Perro recién bañado y peinado junto a cama y productos de higiene',
+    badge: 'Promoción Estética',
+    titulo: 'Baños sanitarios y peluquería',
+    detalle: 'Productos dermatológicos para pieles sensibles.',
+    href: '/turnos?servicio=peluqueria',
+  },
+  {
+    src: '/scraped/instagram/posts/2024-02-05_C2-mX7CvVyc.webp',
+    alt: 'Cachorro atendido en Las Mascotas de Fede',
+    badge: 'Tienda & Farmacia',
+    titulo: 'Alimentos y farmacia veterinaria',
+    detalle: 'Retiro sin cargo en Vera 623 o envío en el barrio.',
+    href: '/tienda',
+  },
+];
+
 export function Hero() {
+  const [activo, setActivo] = useState(0);
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (reduced) return;
+    const id = window.setInterval(() => setActivo((i) => (i + 1) % SLIDES.length), 5000);
+    return () => window.clearInterval(id);
+  }, [reduced]);
+
+  const slide = SLIDES[activo];
+  const prev = () => setActivo((i) => (i - 1 + SLIDES.length) % SLIDES.length);
+  const next = () => setActivo((i) => (i + 1) % SLIDES.length);
+
   return (
-    <section id="inicio" className="flex min-h-[calc(100dvh-77px)] items-center py-8 md:py-12">
+    <section id="inicio" className="flex min-h-[calc(100dvh-105px)] items-center py-8 md:py-12">
       <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-10 px-5 md:px-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
           <Reveal>
@@ -64,17 +106,61 @@ export function Hero() {
             <div className="relative mx-auto max-w-[460px] pb-6 lg:max-w-none">
               <div className="group relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[32px] bg-mint">
                 <Image
-                  src={assetPath(HERO.imagen)}
-                  alt={HERO.imagenAlt}
+                  key={slide.src}
+                  src={assetPath(slide.src)}
+                  alt={slide.alt}
                   fill
                   priority
                   sizes="(min-width: 1024px) 40vw, 90vw"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/85 via-navy/40 to-transparent p-5 pt-16 text-cream">
+                  <span className="inline-block rounded-full bg-coral px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-cream">
+                    {slide.badge}
+                  </span>
+                  <Link href={slide.href} className="mt-1.5 block hover:underline">
+                    <p className="font-display text-xl font-extrabold leading-tight">{slide.titulo}</p>
+                    <p className="mt-0.5 text-xs text-cream/85">{slide.detalle}</p>
+                  </Link>
+                  <div className="mt-3 flex items-center justify-between">
+                    <div className="flex gap-1.5" role="tablist" aria-label="Diapositivas de promoción">
+                      {SLIDES.map((s, idx) => (
+                        <button
+                          key={s.src}
+                          type="button"
+                          onClick={() => setActivo(idx)}
+                          aria-label={`Ver ${s.titulo}`}
+                          aria-selected={idx === activo}
+                          className={`h-2 rounded-full transition-all ${
+                            idx === activo ? 'w-6 bg-cream' : 'w-2 bg-cream/45 hover:bg-cream/75'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <div className="flex gap-1.5">
+                      <button
+                        type="button"
+                        onClick={prev}
+                        aria-label="Promoción anterior"
+                        className="grid h-8 w-8 place-items-center rounded-full bg-cream/20 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-navy"
+                      >
+                        <ArrowLeftIcon size={14} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={next}
+                        aria-label="Siguiente promoción"
+                        className="grid h-8 w-8 place-items-center rounded-full bg-cream/20 text-cream backdrop-blur-sm transition-colors hover:bg-cream hover:text-navy"
+                      >
+                        <ArrowRightIcon size={14} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <div className="absolute -bottom-1 left-4 -rotate-3 rounded-[20px] bg-peach px-5 py-3.5 sm:left-6">
-                <p className="font-display text-base font-bold leading-tight">{HERO.stickerTitulo}</p>
+              <div className="absolute -bottom-1 left-4 -rotate-3 rounded-[20px] bg-peach px-5 py-3 sm:left-6">
+                <p className="font-display text-sm font-bold leading-tight text-navy sm:text-base">{HERO.stickerTitulo}</p>
                 <p className="mt-0.5 text-xs font-medium text-muted">{HERO.stickerSubtitulo}</p>
               </div>
             </div>

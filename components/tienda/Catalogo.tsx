@@ -21,12 +21,15 @@ function Filtro({ activo, onClick, children }: { activo: boolean; onClick: () =>
   );
 }
 
+type OrdenPrecio = 'destacados' | 'menor' | 'mayor';
+
 export function Catalogo({ categoriaInicial }: { categoriaInicial?: CategoriaId }) {
   const searchParams = useSearchParams();
   const catParam = searchParams.get('categoria');
   const catValida = CATEGORIAS.some((c) => c.id === catParam) ? (catParam as CategoriaId) : undefined;
   const [categoria, setCategoria] = useState<CategoriaId | 'todas'>(categoriaInicial ?? catValida ?? 'todas');
   const [especie, setEspecie] = useState<Especie | 'todas'>('todas');
+  const [orden, setOrden] = useState<OrdenPrecio>('destacados');
   const [busqueda, setBusqueda] = useState('');
 
   useEffect(() => {
@@ -39,7 +42,7 @@ export function Catalogo({ categoriaInicial }: { categoriaInicial?: CategoriaId 
       .toLowerCase()
       .normalize('NFD')
       .replace(/\p{Diacritic}/gu, '');
-    return PRODUCTOS.filter((p) => {
+    const filtrados = PRODUCTOS.filter((p) => {
       if (categoria !== 'todas' && p.categoria !== categoria) return false;
       if (especie !== 'todas' && p.especie !== especie && p.especie !== 'ambos') return false;
       if (!q) return true;
@@ -49,7 +52,10 @@ export function Catalogo({ categoriaInicial }: { categoriaInicial?: CategoriaId 
         .replace(/\p{Diacritic}/gu, '');
       return texto.includes(q);
     });
-  }, [categoria, especie, busqueda]);
+    if (orden === 'menor') return [...filtrados].sort((a, b) => a.precio - b.precio);
+    if (orden === 'mayor') return [...filtrados].sort((a, b) => b.precio - a.precio);
+    return filtrados;
+  }, [categoria, especie, orden, busqueda]);
 
   return (
     <div>
@@ -81,13 +87,23 @@ export function Catalogo({ categoriaInicial }: { categoriaInicial?: CategoriaId 
               </button>
             ))}
           </div>
+          <select
+            value={orden}
+            onChange={(e) => setOrden(e.target.value as OrdenPrecio)}
+            aria-label="Ordenar por precio"
+            className="min-h-[44px] rounded-full border-2 border-navy/15 bg-cream px-4 text-sm font-bold text-navy outline-none transition-colors focus:border-navy"
+          >
+            <option value="destacados">Orden: Destacados</option>
+            <option value="menor">Precio: menor a mayor</option>
+            <option value="mayor">Precio: mayor a menor</option>
+          </select>
           <input
             type="search"
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
             placeholder="Buscar producto o marca"
             aria-label="Buscar producto o marca"
-            className="min-h-[44px] w-full rounded-full border-2 border-navy/15 bg-cream px-5 text-sm outline-none transition-colors focus:border-navy sm:w-64"
+            className="min-h-[44px] w-full rounded-full border-2 border-navy/15 bg-cream px-5 text-sm outline-none transition-colors focus:border-navy sm:w-56"
           />
         </div>
       </div>
