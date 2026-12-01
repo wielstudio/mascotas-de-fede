@@ -13,7 +13,7 @@ import { CartButton } from '@/components/tienda/CartButton';
 
 export function Logo({ claro = false }: { claro?: boolean }) {
   return (
-    <span className={`font-display text-xl font-extrabold sm:text-2xl ${claro ? 'text-cream' : 'text-navy'}`}>
+    <span className={`font-display whitespace-nowrap text-lg font-extrabold min-[400px]:text-xl sm:text-2xl ${claro ? 'text-cream' : 'text-navy'}`}>
       Las Mascotas de Fede
       <span className="text-coral" aria-hidden="true">
         .
