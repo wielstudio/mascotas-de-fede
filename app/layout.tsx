@@ -4,6 +4,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CartProvider } from '@/lib/cart';
 import { CartDrawer } from '@/components/tienda/CartDrawer';
+import { FloatingActions } from '@/components/flotantes/FloatingActions';
 import './globals.css';
 
 const bricolage = Bricolage_Grotesque({
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="flex-1">{children}</main>
           <Footer />
           <CartDrawer />
+          <FloatingActions />
         </CartProvider>
       </body>
     </html>
