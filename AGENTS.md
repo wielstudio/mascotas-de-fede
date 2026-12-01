@@ -6,8 +6,8 @@ Reglas para cualquier agente (Claude, Codex, etc.) que trabaje en este repo.
 
 - El sitio se construye con **Next.js** (App Router) + TypeScript + Tailwind CSS.
 - Nada de Vite ni Express nuevos. La lógica de backend va en **Route Handlers** (`app/api/**/route.ts`) o Server Actions de Next.js.
-- El proyecto se rehace **desde cero en esta misma carpeta**, imitando la **estética actual** de Las Mascotas de Fede (paleta, tipografías, tono editorial, animaciones).
-- Cuando la versión Next.js esté terminada y funcionando, se **borra la versión anterior** (`client/`, `server/` y los scripts viejos del `package.json` raíz) en un commit aparte.
+- El sitio mantiene la **estética de Las Mascotas de Fede** (paleta crema/navy/coral/mint/peach/sky, tipografías Bricolage Grotesque + DM Sans, tono editorial, animaciones suaves). Los tokens están en `app/globals.css`.
+- La versión anterior (Vite + Express en `client/` y `server/`) ya fue migrada y eliminada. No reintroducirla.
 
 ## 2. Git: un commit por tarea terminada
 

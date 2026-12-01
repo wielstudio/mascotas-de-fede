@@ -8,14 +8,14 @@ import { randomBytes } from 'node:crypto';
  * Alcanza para un solo servidor Node (`next start`). Para varios servidores o hosting serverless
  * hay que reemplazarlo por una base de datos; la interfaz (leer / modificar) queda igual.
  */
-const DIR = process.env.DATA_DIR ?? path.join(process.cwd(), 'data');
+const DIR = process.env.DATA_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), 'data');
 
 // Cola por archivo: las escrituras se hacen de a una para no pisarse.
 const colas = new Map<string, Promise<unknown>>();
 
 async function leer<T>(archivo: string): Promise<T[]> {
   try {
-    const raw = await fs.readFile(path.join(DIR, archivo), 'utf8');
+    const raw = await fs.readFile(path.join(/*turbopackIgnore: true*/ DIR, archivo), 'utf8');
     const data: unknown = JSON.parse(raw);
     return Array.isArray(data) ? (data as T[]) : [];
   } catch (e) {
@@ -26,7 +26,7 @@ async function leer<T>(archivo: string): Promise<T[]> {
 
 async function escribir<T>(archivo: string, data: T[]) {
   await fs.mkdir(DIR, { recursive: true });
-  const destino = path.join(DIR, archivo);
+  const destino = path.join(/*turbopackIgnore: true*/ DIR, archivo);
   const tmp = `${destino}.${process.pid}.tmp`;
   await fs.writeFile(tmp, JSON.stringify(data, null, 2), 'utf8');
   await fs.rename(tmp, destino);
