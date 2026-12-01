@@ -12,13 +12,13 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <TiraComunidad />
       <Servicios />
       <Nosotros />
       <TiendaTeaser />
       <Resenas />
       <CtaTurnos />
       <Faq />
+      <TiraComunidad />
       <Ubicacion />
     </>
   );
