@@ -25,7 +25,7 @@ export function ProductoCard({ producto }: { producto: Producto }) {
       className="group flex flex-col overflow-hidden rounded-[28px] border-2 border-navy/10 bg-cream transition-colors hover:border-navy/25"
     >
       <div className="relative">
-        <ProductoVisual producto={producto} className="aspect-[4/3] w-full" />
+        <ProductoVisual producto={producto} className="aspect-square w-full" />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           <span className="rounded-full bg-cream px-3 py-1 text-[11px] font-bold">{getCategoria(producto.categoria).nombre}</span>
           {producto.destacado && (

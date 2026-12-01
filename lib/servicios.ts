@@ -116,8 +116,8 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Disponemos de medicamentos y productos veterinarios para acompañar cada tratamiento.',
     theme: 'cream',
     formaImagen: 'arco',
-    imagen: '/scraped/instagram/reels/2022-11-26_ClcF14UA-Lj.jpg',
-    imagenAlt: 'Gato esperando en la puerta de Las Mascotas de Fede',
+    imagen: '/servicios/farmacia.jpg',
+    imagenAlt: 'Farmacia veterinaria con medicamentos y productos de cuidado en Las Mascotas de Fede',
     whatsappMensaje: 'Hola Las Mascotas de Fede, quiero consultar stock en Farmacia veterinaria.'
   },
   {
@@ -129,8 +129,8 @@ export const SERVICIOS_REALES: ServicioReal[] = [
       'Amplia variedad de alimentos de calidad, juguetes, correas, camas y artículos esenciales para el bienestar de tu mascota.',
     theme: 'navy',
     formaImagen: 'redondeado',
-    imagen: '/scraped/instagram/reels/2024-02-05_C2-mLLPPguB.jpg',
-    imagenAlt: 'Gata junto a la góndola de alimentos balanceados en el local',
+    imagen: '/servicios/alimentos-accesorios.jpg',
+    imagenAlt: 'Alimentos balanceados, comedero y accesorios para perros y gatos',
     whatsappMensaje:
       'Hola Las Mascotas de Fede, quiero consultar por Alimentos balanceados y accesorios.'
   }

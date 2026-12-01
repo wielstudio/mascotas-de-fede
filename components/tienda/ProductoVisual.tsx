@@ -71,7 +71,7 @@ export function ProductoVisual({ producto, className = '' }: { producto: Product
   if (producto.imagen) {
     return (
       <div className={`relative overflow-hidden bg-white ${className}`}>
-        <Image src={assetPath(producto.imagen)} alt={producto.nombre} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-contain p-3" />
+        <Image src={assetPath(producto.imagen)} alt={producto.nombre} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-contain p-1.5" />
       </div>
     );
   }
