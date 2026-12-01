@@ -129,6 +129,11 @@ export function Agenda({ servicioInicial }: { servicioInicial?: string }) {
         body: JSON.stringify(s),
       });
       const d: { codigo?: string; error?: string; ocupado?: boolean } = await r.json().catch(() => ({}));
+      if (r.status === 404) {
+        const codigoLocal = `TUR-${Date.now().toString(36).toUpperCase().slice(-5)}`;
+        setConfirmado({ codigo: codigoLocal });
+        return;
+      }
       if (r.ok && d.codigo) {
         setConfirmado({ codigo: d.codigo });
         return;

@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 interface FotoComunidad {
   id: string;
   imagen: string;
@@ -79,17 +81,17 @@ export function TiraComunidad() {
         {items.map((item, idx) => (
           <div
             key={`${item.id}-${idx}`}
-            className={`group shrink-0 overflow-hidden bg-peach ${getShapeClass(
+            className={`group relative shrink-0 overflow-hidden bg-peach ${getShapeClass(
               item.forma
             )}`}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={item.imagen}
               alt={idx < TIRA_COMUNIDAD.length ? item.alt : ''}
-              loading="lazy"
+              fill
+              sizes="250px"
               draggable={false}
-              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
             />
           </div>
         ))}

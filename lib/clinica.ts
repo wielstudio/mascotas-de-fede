@@ -31,8 +31,8 @@ export const CLINICA = {
   whatsappNumero: '5491150468378',
   whatsappDisplay: '+54 9 11 5046-8378',
   email: 'info@lasmascotasdefede.com',
-  instagramHandle: '@lasmascotasdefede', // [PLACEHOLDER_INSTAGRAM]
-  instagramUrl: 'https://www.instagram.com/', // [PLACEHOLDER_INSTAGRAM_URL]
+  instagramHandle: '@lasmascotasdefede',
+  instagramUrl: 'https://www.instagram.com/lasmascotasdefede/',
   horariosResumen: [
     { dias: 'Lunes a Viernes', horario: '10:00 a 20:00 hs' },
     { dias: 'Sábados', horario: '10:00 a 18:00 hs' },

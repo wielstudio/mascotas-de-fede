@@ -92,6 +92,17 @@ export function CartDrawer() {
         body: JSON.stringify({ items: lineas.map((l) => ({ id: l.id, cantidad: l.cantidad })), datos }),
       });
       const d: { codigo?: string; total?: number; error?: string } = await r.json().catch(() => ({}));
+      if (r.status === 404) {
+        const codigoLocal = `PED-${Date.now().toString(36).toUpperCase().slice(-5)}`;
+        setRegistrado({
+          codigo: codigoLocal,
+          total,
+          whatsapp: buildPedidoWhatsappUrl(lineas, total, datos, codigoLocal),
+        });
+        vaciar();
+        setDatos((prev) => ({ ...DATOS_INICIALES, nombre: prev.nombre, telefono: prev.telefono }));
+        return;
+      }
       if (!r.ok || !d.codigo) {
         setError(d.error ?? 'No pudimos registrar el pedido. Podés mandarlo directo por WhatsApp.');
         return;

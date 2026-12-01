@@ -51,6 +51,7 @@ export const PRODUCTOS: Producto[] = [
     presentacion: 'Bolsa 15 kg',
     descripcion: 'Balanceado completo para perros adultos de razas medianas.',
     precio: 98500,
+    imagen: '/productos/alimento-perro-adulto-15.jpg',
     destacado: true,
   },
   {
@@ -62,6 +63,7 @@ export const PRODUCTOS: Producto[] = [
     presentacion: 'Bolsa 3 kg',
     descripcion: 'Para cachorros en crecimiento, con DHA y calcio.',
     precio: 32900,
+    imagen: '/productos/alimento-cachorro-3.jpg',
   },
   {
     id: 'alimento-gato-castrado-7',
@@ -72,6 +74,7 @@ export const PRODUCTOS: Producto[] = [
     presentacion: 'Bolsa 7,5 kg',
     descripcion: 'Controla el peso y cuida las vías urinarias de gatos castrados.',
     precio: 84200,
+    imagen: '/productos/alimento-gato-castrado-7.webp',
     destacado: true,
   },
   {
@@ -83,6 +86,7 @@ export const PRODUCTOS: Producto[] = [
     presentacion: 'Bolsa 1,8 kg',
     descripcion: 'Dieta terapéutica para el cuidado renal. Usar con indicación veterinaria.',
     precio: 41300,
+    imagen: '/productos/dieta-renal-gato.jpg',
     requiereReceta: true,
   },
   {
@@ -94,6 +98,7 @@ export const PRODUCTOS: Producto[] = [
     presentacion: 'Perros de 10 a 20 kg',
     descripcion: 'Protección contra pulgas y garrapatas durante un mes.',
     precio: 14800,
+    imagen: '/productos/pipeta-perro-10-20.jpg',
     destacado: true,
   },
   {
@@ -105,6 +110,7 @@ export const PRODUCTOS: Producto[] = [
     presentacion: '1 comprimido · 7,5 a 15 kg',
     descripcion: 'Parásitos internos y externos en un solo masticable sabor carne.',
     precio: 23600,
+    imagen: '/productos/comprimido-antiparasitario.webp',
   },
   {
     id: 'pipeta-gato',
@@ -115,6 +121,7 @@ export const PRODUCTOS: Producto[] = [
     presentacion: 'Gatos de 2,6 a 7,5 kg',
     descripcion: 'Pulgas, ácaros de oído y parásitos internos.',
     precio: 16900,
+    imagen: '/productos/pipeta-gato.png',
   },
   {
     id: 'antibiotico-receta',
@@ -125,6 +132,7 @@ export const PRODUCTOS: Producto[] = [
     presentacion: 'Caja 10 comprimidos',
     descripcion: 'Venta bajo receta veterinaria. Te lo preparamos para retirar.',
     precio: 19400,
+    imagen: '/productos/antibiotico-receta.jpg',
     requiereReceta: true,
   },
   {
@@ -136,6 +144,7 @@ export const PRODUCTOS: Producto[] = [
     presentacion: 'Talle M · nylon acolchado',
     descripcion: 'Cómodo, resistente y con hebilla de liberación rápida.',
     precio: 8900,
+    imagen: '/productos/collar-regulable.webp',
   },
   {
     id: 'rascador-gato',
@@ -146,6 +155,7 @@ export const PRODUCTOS: Producto[] = [
     presentacion: '60 cm de alto',
     descripcion: 'Sisal natural y cucha superior para descansar.',
     precio: 36500,
+    imagen: '/productos/rascador-gato.webp',
     destacado: true,
   },
   {
@@ -157,6 +167,7 @@ export const PRODUCTOS: Producto[] = [
     presentacion: 'Mediana · 70 × 55 cm',
     descripcion: 'Espuma viscoelástica ideal para mascotas senior.',
     precio: 45900,
+    imagen: '/productos/cama-ortopedica.webp',
   },
   {
     id: 'shampoo-dermatologico',
@@ -167,6 +178,7 @@ export const PRODUCTOS: Producto[] = [
     presentacion: 'Frasco 250 ml',
     descripcion: 'Para pieles sensibles, con avena coloidal. El mismo que usamos en peluquería.',
     precio: 11200,
+    imagen: '/productos/shampoo-dermatologico.webp',
   },
   {
     id: 'piedras-sanitarias',
@@ -177,6 +189,7 @@ export const PRODUCTOS: Producto[] = [
     presentacion: 'Bolsa 10 kg',
     descripcion: 'Aglomerantes, sin polvo y con control de olores.',
     precio: 21700,
+    imagen: '/productos/piedras-sanitarias.png',
   },
   {
     id: 'cepillo-dental',
@@ -187,6 +200,7 @@ export const PRODUCTOS: Producto[] = [
     presentacion: 'Pasta enzimática + cepillo',
     descripcion: 'Para mantener la boca sana entre limpiezas profesionales.',
     precio: 13800,
+    imagen: '/productos/cepillo-dental.png',
   },
 ];
 
